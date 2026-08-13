@@ -1,6 +1,6 @@
 package com.pancanvet.atencion_cliente_ms.service;
 
-import com.pancanvet.atencion_cliente_ms.model.CitaMedica;
+import com.pancanvet.atencion_cliente_ms.model.Cita;
 import com.pancanvet.atencion_cliente_ms.repository.CitaMedicaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,22 +13,22 @@ public class CitaMedicaServiceImpl implements CitaMedicaService {
     private CitaMedicaRepository repository;
 
     @Override
-    public List<CitaMedica> listarTodas() {
+    public List<Cita> listarTodas() {
         return repository.findAll();
     }
 
     @Override
-    public Optional<CitaMedica> buscarPorId(Long id) {
+    public Optional<Cita> buscarPorId(Long id) {
         return repository.findById(id);
     }
 
     @Override
-    public CitaMedica guardar(CitaMedica cita) {
+    public Cita guardar(Cita cita) {
         return repository.save(cita);
     }
 
     @Override
-    public CitaMedica actualizar(Long id, CitaMedica citaDetalles) {
+    public Cita actualizar(Long id, Cita citaDetalles) {
         return repository.findById(id).map(cita -> {
             cita.setPaciente(citaDetalles.getPaciente());
             cita.setMedico(citaDetalles.getMedico());
