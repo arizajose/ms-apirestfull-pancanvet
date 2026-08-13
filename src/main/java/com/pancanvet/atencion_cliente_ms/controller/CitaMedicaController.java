@@ -1,7 +1,7 @@
 package com.pancanvet.atencion_cliente_ms.controller;
 
 import com.pancanvet.atencion_cliente_ms.model.Cita;
-import com.pancanvet.atencion_cliente_ms.service.CitaMedicaService;
+import com.pancanvet.atencion_cliente_ms.service.CitaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +13,7 @@ import java.util.List;
 public class CitaMedicaController {
 
     @Autowired
-    private CitaMedicaService service;
+    private CitaService service;
 
     // 1. CREATE
     @PostMapping

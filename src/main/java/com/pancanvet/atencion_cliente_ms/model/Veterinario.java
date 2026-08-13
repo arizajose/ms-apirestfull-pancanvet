@@ -40,4 +40,8 @@ public class Veterinario {
     @OneToMany(mappedBy = "veterinario", fetch = FetchType.LAZY)
     private List<Cita> citas;
 
+    //Relacion uno a muchos: Un veterinario tiene varios horarios
+    @OneToMany(mappedBy = "veterinario", fetch = FetchType.LAZY)
+    private List<Horario> horarios;
+
 }

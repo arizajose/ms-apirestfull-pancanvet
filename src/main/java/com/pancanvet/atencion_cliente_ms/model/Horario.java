@@ -16,6 +16,9 @@ public class Horario {
     @Column(name = "schedule_id")
     private Long idHorario;
 
+    @Column(name = "vet_email", nullable = false, unique = true)
+    private String emailVeterinario;
+
     @Column(name = "date", nullable = false)
     private LocalDate fecha;
 
@@ -27,5 +30,10 @@ public class Horario {
 
     @Column(name = "schedule_status", nullable = false)
     private String estado; // "DISPONIBLE", "RESERVADO", "BLOQUEADO"
+
+    //Relación muchos a uno: multiples horarios pueden pertenecer a un veterinario
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vet_id", nullable = false)
+    private Veterinario veterinario;
 
 }

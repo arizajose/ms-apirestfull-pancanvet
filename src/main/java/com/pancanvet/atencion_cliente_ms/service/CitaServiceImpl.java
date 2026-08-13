@@ -8,39 +8,38 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 @Service
-public class CitaMedicaServiceImpl implements CitaMedicaService {
+public class CitaServiceImpl implements CitaService {
     @Autowired
-    private CitaRepository repository;
+    private CitaRepository citaRepository;
 
     @Override
     public List<Cita> listarTodas() {
-        return repository.findAll();
+        return citaRepository.findAll();
     }
 
     @Override
     public Optional<Cita> buscarPorId(Long id) {
-        return repository.findById(id);
+        return citaRepository.findById(id);
     }
 
     @Override
     public Cita guardar(Cita cita) {
-        return repository.save(cita);
+        return citaRepository.save(cita);
     }
 
     @Override
-    public Cita actualizar(Long id, Cita citaDetalles) {
-        return repository.findById(id).map(cita -> {
-            cita.setMascota(citaDetalles.getMascota());
-            cita.setVeterinario(citaDetalles.getVeterinario());
-            cita.setFecha(citaDetalles.getFecha());
-            cita.setHora(citaDetalles.getHora());
-            cita.setMotivo(citaDetalles.getMotivo());
-            return repository.save(cita);
+    public Cita actualizar(Long id, Cita cita) {
+        return citaRepository.findById(id).map(citaMod -> {
+            citaMod.setFecha(cita.getFecha());
+            citaMod.setHora(cita.getHora());
+            citaMod.setMotivo(cita.getMotivo());
+            citaMod.setEstado(cita.getEstado());
+            return citaRepository.save(cita);
         }).orElseThrow(() -> new RuntimeException("Cita no encontrada con id: " + id));
     }
 
     @Override
     public void eliminar(Long id) {
-        repository.deleteById(id);
+        citaRepository.deleteById(id);
     }
 }

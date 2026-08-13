@@ -15,6 +15,9 @@ public class Usuario {
     @Column(name = "user_name")
     private String name;
 
+    @Column(name = "user_lastname")
+    private String lastname;
+
     @Column(name = "user_email", unique = true, nullable = false)
     private String email;
 
