@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/citas")
-public class CitaMedicaController {
+public class CitaController {
 
     @Autowired
     private CitaService service;
