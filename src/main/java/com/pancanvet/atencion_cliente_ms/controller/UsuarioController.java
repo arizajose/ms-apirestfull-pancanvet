@@ -19,7 +19,7 @@ public class UsuarioController {
 
 
     // 1. CREATE (registro con rol dinámico)
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<?> crearUsuario(@RequestBody RegistroUsuarioDto dto) {
         try {
             Usuario nuevoUsuario = usuarioService.guardar(dto.getUsuario(), dto.getDataEspecifica());
@@ -31,19 +31,19 @@ public class UsuarioController {
     }
 
     // 2. READ (Todos y por ID)
-    @SuppressWarnings("rawtypes")
-    @GetMapping
+
+    @GetMapping("/all")
     public List<Usuario> obtenerTodos() {
         return usuarioService.listarTodas();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<Usuario> obtenerPorId(@PathVariable Long id) {
         return usuarioService.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     // 3. UPDATE
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Usuario> actualizarUsuario(@PathVariable Long id, @RequestBody Usuario usuario) {
         try {
             Usuario actualizado = usuarioService.actualizar(id, usuario);
@@ -54,7 +54,7 @@ public class UsuarioController {
     }
 
     // 4. DELETE
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity eliminarUsuario(@PathVariable Long id) {
         try {
             usuarioService.eliminar(id);

@@ -3,10 +3,12 @@ package com.pancanvet.atencion_cliente_ms.service;
 import com.pancanvet.atencion_cliente_ms.model.Recepcionista;
 import com.pancanvet.atencion_cliente_ms.repository.RecepcionistaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class RecepcionistaServiceImpl implements RecepcionistaService {
 
     @Autowired

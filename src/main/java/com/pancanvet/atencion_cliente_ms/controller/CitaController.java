@@ -16,25 +16,24 @@ public class CitaController {
     private CitaService service;
 
     // 1. CREATE
-    @PostMapping
+    @PostMapping("/create")
     public Cita crearCita(@RequestBody Cita cita) {
         return service.guardar(cita);
     }
 
     // 2. READ (Todos y por ID)
-    @SuppressWarnings("rawtypes")
-    @GetMapping
+    @GetMapping("/all")
     public List<Cita> obtenerTodas() {
         return service.listarTodas();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<Cita> obtenerPorId(@PathVariable Long id) {
         return service.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     // 3. UPDATE
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Cita> actualizarCita(@PathVariable Long id, @RequestBody Cita detallesCita) {
         try {
             Cita actualizada = service.actualizar(id, detallesCita);
@@ -46,7 +45,7 @@ public class CitaController {
 
     // 4. DELETE
     @SuppressWarnings("rawtypes")
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity eliminarCita(@PathVariable Long id) {
         try {
             service.eliminar(id);

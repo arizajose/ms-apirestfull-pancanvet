@@ -27,7 +27,7 @@ public class Cita {
     private String motivo;
 
     @Column(name = "vet_appointment_status")
-    private String estado; // PENDIENTE, COMPLETADA, CANCELADA
+    private String estado; // AGENDADA, EN CURSO, COMPLETADA, CANCELADA
 
     //Relaciones
     //Relación muchos a uno: multiples citas pueden ser reservadas por un mismo cliente

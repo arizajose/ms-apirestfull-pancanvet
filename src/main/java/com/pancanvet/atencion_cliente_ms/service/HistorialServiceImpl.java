@@ -5,10 +5,12 @@ import com.pancanvet.atencion_cliente_ms.repository.HistorialRepository;
 import com.pancanvet.atencion_cliente_ms.repository.HorarioRepository;
 import jakarta.persistence.Column;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class HistorialServiceImpl implements HistorialService {
 
     @Autowired

@@ -17,24 +17,24 @@ public class ClienteController {
     private ClienteService clienteService;
 
     // 1. CREATE
-    @PostMapping
+    @PostMapping("/create")
     public Cliente crearCliente(@RequestBody Cliente cliente) {
         return clienteService.guardar(cliente);
     }
 
     // 2. READ (Todos y por ID)
-    @GetMapping
+    @GetMapping("/all")
     public List<Cliente> obtenerTodos() {
         return clienteService.listarTodas();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<Cliente> obtenerPorId(@PathVariable Long id) {
         return clienteService.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     // 3. UPDATE
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Cliente> actualizarCliente(@PathVariable Long id, @RequestBody Cliente cliente) {
         try {
             Cliente actualizado = clienteService.actualizar(id, cliente);
@@ -46,7 +46,7 @@ public class ClienteController {
 
     // 4. DELETE
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity eliminarCliente(@PathVariable Long id) {
         try {
             clienteService.eliminar(id);

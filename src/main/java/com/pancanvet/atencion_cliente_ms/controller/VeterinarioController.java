@@ -17,24 +17,24 @@ public class VeterinarioController {
     private VeterinarioService veterinarioService;
 
     // 1. CREATE
-    @PostMapping
+    @PostMapping("/create")
     public Veterinario crearVeterinario(@RequestBody Veterinario veterinario) {
         return veterinarioService.guardar(veterinario);
     }
 
     // 2. READ (Todos y por ID)
-    @GetMapping
+    @GetMapping("/all")
     public List<Veterinario> obtenerTodos() {
         return veterinarioService.listarTodas();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<Veterinario> obtenerPorId(@PathVariable Long id) {
         return veterinarioService.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     // 3. UPDATE
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Veterinario> actualizarVeterinario(@PathVariable Long id, @RequestBody Veterinario veterinario) {
         try {
             Veterinario actualizado = veterinarioService.actualizar(id, veterinario);
@@ -46,7 +46,7 @@ public class VeterinarioController {
 
     // 4. DELETE
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity eliminarVeterinario(@PathVariable Long id) {
         try {
             veterinarioService.eliminar(id);

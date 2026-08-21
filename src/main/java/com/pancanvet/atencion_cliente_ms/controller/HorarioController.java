@@ -16,24 +16,24 @@ public class HorarioController {
     private HorarioService horarioService;
 
     // 1. CREATE
-    @PostMapping
+    @PostMapping("/create")
     public Horario crearHorario(@RequestBody Horario horario) {
         return horarioService.guardar(horario);
     }
 
     // 2. READ (Todos y por ID)
-    @GetMapping
+    @GetMapping("/all")
     public List<Horario> obtenerTodos() {
         return horarioService.listarTodas();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<Horario> obtenerPorId(@PathVariable Long id) {
         return horarioService.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     // 3. UPDATE
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Horario> actualizarHorario(@PathVariable Long id, @RequestBody Horario horario) {
         try {
             Horario actualizado = horarioService.actualizar(id, horario);
@@ -45,7 +45,7 @@ public class HorarioController {
 
     // 4. DELETE
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity eliminarHorario(@PathVariable Long id) {
         try {
             horarioService.eliminar(id);

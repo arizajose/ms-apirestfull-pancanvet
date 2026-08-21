@@ -23,18 +23,18 @@ public class MascotaController {
     }
 
     // 2. READ (Todos y por ID)
-    @GetMapping
+    @GetMapping("/all")
     public List<Mascota> obtenerTodos() {
         return mascotaService.listarTodas();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/get/{id}")
     public ResponseEntity<Mascota> obtenerPorId(@PathVariable Long id) {
         return mascotaService.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     // 3. UPDATE
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<Mascota> actualizarMascota(@PathVariable Long id, @RequestBody Mascota mascota) {
         try {
             Mascota actualizado = mascotaService.actualizar(id, mascota);
@@ -46,7 +46,7 @@ public class MascotaController {
 
     // 4. DELETE
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity eliminarMascota(@PathVariable Long id) {
         try {
             mascotaService.eliminar(id);

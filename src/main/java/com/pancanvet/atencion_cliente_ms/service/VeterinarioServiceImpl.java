@@ -3,10 +3,12 @@ package com.pancanvet.atencion_cliente_ms.service;
 import com.pancanvet.atencion_cliente_ms.model.Veterinario;
 import com.pancanvet.atencion_cliente_ms.repository.VeterinarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class VeterinarioServiceImpl implements VeterinarioService {
 
     @Autowired
